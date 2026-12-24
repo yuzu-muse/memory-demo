@@ -664,7 +664,7 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b bg-sidebar text-sidebar-foreground">
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-3">
           <a
             href="https://yuzu-muse.github.io/"
             className="flex min-h-11 items-center gap-3 text-sm font-semibold"
@@ -703,8 +703,8 @@ export function App() {
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-6xl items-start px-4 sm:px-6 lg:px-8">
-        <aside className="sticky top-14 hidden w-56 shrink-0 flex-col gap-1 border-r bg-sidebar py-6 pr-4 text-sidebar-foreground lg:flex">
+      <div className="flex w-full items-stretch">
+        <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-60 shrink-0 flex-col gap-1 self-start overflow-y-auto border-r border-sidebar-border bg-sidebar px-3 py-6 text-sidebar-foreground lg:flex">
           <p className="px-3 pb-2 text-xs font-medium text-muted-foreground">
             Categories
           </p>
@@ -739,7 +739,7 @@ export function App() {
           </p>
         </aside>
 
-        <main className="min-w-0 flex-1 py-6 sm:py-8 lg:pl-8">
+        <main className="mx-auto min-w-0 w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {selected ? (
             <DetailView
               entry={selected}
