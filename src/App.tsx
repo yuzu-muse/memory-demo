@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react"
+import { useMemo, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   AtSign,
@@ -13,18 +13,18 @@ import {
   UserRound,
   UsersRound,
   type LucideIcon,
-} from "lucide-react"
+} from "lucide-react";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -32,8 +32,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
-import { Input } from "@/components/ui/input"
+} from "@/components/ui/empty";
+import { Input } from "@/components/ui/input";
 import {
   Item,
   ItemContent,
@@ -41,23 +41,23 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/item"
-import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/item";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
-type Category = "People" | "Groups" | "Following" | "Agents"
-type Filter = Category | "All"
+type Category = "People" | "Groups" | "Following" | "Agents";
+type Filter = Category | "All";
 
 type Entry = {
-  id: string
-  name: string
-  category: Category
-  summary: string
-  updated: string
-  tags: string[]
-  facts: { label: string; value: string }[]
-  notes: string
-}
+  id: string;
+  name: string;
+  category: Category;
+  summary: string;
+  updated: string;
+  tags: string[];
+  facts: { label: string; value: string }[];
+  notes: string;
+};
 
 const categoryIcons: Record<Filter, LucideIcon> = {
   All: Layers,
@@ -65,9 +65,9 @@ const categoryIcons: Record<Filter, LucideIcon> = {
   Groups: UsersRound,
   Following: AtSign,
   Agents: Bot,
-}
+};
 
-const categories: Filter[] = ["All", "People", "Groups", "Following", "Agents"]
+const categories: Filter[] = ["All", "People", "Groups", "Following", "Agents"];
 
 // Placeholder data. Every entry below is fictional and exists only to show
 // the shape of the interface.
@@ -76,7 +76,8 @@ const entries: Entry[] = [
     id: "maya-hart",
     name: "Maya Hart",
     category: "People",
-    summary: "A fictional friend who swaps trail-running routes and training notes.",
+    summary:
+      "A fictional friend who swaps trail-running routes and training notes.",
     updated: "Updated 2 days ago",
     tags: ["running", "outdoors"],
     facts: [
@@ -99,7 +100,8 @@ Maya is a **placeholder profile** used to demonstrate how a person page is laid 
     id: "jordan-ellis",
     name: "Jordan Ellis",
     category: "People",
-    summary: "A fictional collaborator who reviews side projects and shares tooling links.",
+    summary:
+      "A fictional collaborator who reviews side projects and shares tooling links.",
     updated: "Updated 5 days ago",
     tags: ["projects", "tooling"],
     facts: [
@@ -122,7 +124,8 @@ Jordan is a **placeholder profile** for a project collaborator.
     id: "priya-nair",
     name: "Priya Nair",
     category: "People",
-    summary: "A fictional neighbour who organises the building book swap and plant care rota.",
+    summary:
+      "A fictional neighbour who organises the building book swap and plant care rota.",
     updated: "Updated 1 week ago",
     tags: ["books", "community"],
     facts: [
@@ -145,7 +148,8 @@ Priya is a **placeholder profile** for a neighbour.
     id: "sam-whitaker",
     name: "Sam Whitaker",
     category: "People",
-    summary: "A fictional study partner who shares revision plans and practice questions.",
+    summary:
+      "A fictional study partner who shares revision plans and practice questions.",
     updated: "Updated 3 days ago",
     tags: ["study", "planning"],
     facts: [
@@ -168,7 +172,8 @@ Sam is a **placeholder profile** for a study partner.
     id: "weekend-hiking-club",
     name: "Weekend Hiking Club",
     category: "Groups",
-    summary: "A fictional group that plans a different trail every Saturday morning.",
+    summary:
+      "A fictional group that plans a different trail every Saturday morning.",
     updated: "Updated 1 day ago",
     tags: ["outdoors", "weekly"],
     facts: [
@@ -191,7 +196,8 @@ A **placeholder group** that organises weekly hikes.
     id: "open-source-reading-group",
     name: "Open Source Reading Group",
     category: "Groups",
-    summary: "A fictional group that reads one codebase or paper together each fortnight.",
+    summary:
+      "A fictional group that reads one codebase or paper together each fortnight.",
     updated: "Updated 4 days ago",
     tags: ["reading", "software"],
     facts: [
@@ -214,7 +220,8 @@ A **placeholder group** for reading code and papers together.
     id: "neighbourhood-book-circle",
     name: "Neighbourhood Book Circle",
     category: "Groups",
-    summary: "A fictional book circle that meets monthly and votes on the next title.",
+    summary:
+      "A fictional book circle that meets monthly and votes on the next title.",
     updated: "Updated 2 weeks ago",
     tags: ["books", "monthly"],
     facts: [
@@ -237,7 +244,8 @@ A **placeholder group** for a monthly book discussion.
     id: "the-systems-letter",
     name: "The Systems Letter",
     category: "Following",
-    summary: "A fictional newsletter on distributed systems, read for its design case studies.",
+    summary:
+      "A fictional newsletter on distributed systems, read for its design case studies.",
     updated: "Updated 6 hours ago",
     tags: ["newsletter", "systems"],
     facts: [
@@ -260,7 +268,8 @@ A **placeholder publication** followed for systems design writing.
     id: "chip-design-weekly",
     name: "Chip Design Weekly",
     category: "Following",
-    summary: "A fictional publication covering semiconductor design and fabrication news.",
+    summary:
+      "A fictional publication covering semiconductor design and fabrication news.",
     updated: "Updated 1 day ago",
     tags: ["hardware", "weekly"],
     facts: [
@@ -283,7 +292,8 @@ A **placeholder publication** followed for hardware coverage.
     id: "local-trails-journal",
     name: "Local Trails Journal",
     category: "Following",
-    summary: "A fictional journal that documents regional trails with condition reports.",
+    summary:
+      "A fictional journal that documents regional trails with condition reports.",
     updated: "Updated 3 days ago",
     tags: ["outdoors", "local"],
     facts: [
@@ -306,7 +316,8 @@ A **placeholder publication** followed for trail conditions.
     id: "research-assistant",
     name: "Research Assistant",
     category: "Agents",
-    summary: "A fictional agent profile that gathers sources and drafts short briefs.",
+    summary:
+      "A fictional agent profile that gathers sources and drafts short briefs.",
     updated: "Updated 2 hours ago",
     tags: ["research", "briefs"],
     facts: [
@@ -329,7 +340,8 @@ A **placeholder agent profile** describing a research helper.
     id: "calendar-helper",
     name: "Calendar Helper",
     category: "Agents",
-    summary: "A fictional agent profile that reconciles deadlines and keeps one calendar current.",
+    summary:
+      "A fictional agent profile that reconciles deadlines and keeps one calendar current.",
     updated: "Updated 8 hours ago",
     tags: ["calendar", "automation"],
     facts: [
@@ -352,7 +364,8 @@ A **placeholder agent profile** describing a scheduling helper.
     id: "inbox-triage-bot",
     name: "Inbox Triage Bot",
     category: "Agents",
-    summary: "A fictional agent profile that sorts incoming mail into act, read and archive.",
+    summary:
+      "A fictional agent profile that sorts incoming mail into act, read and archive.",
     updated: "Updated 1 day ago",
     tags: ["mail", "automation"],
     facts: [
@@ -371,7 +384,7 @@ A **placeholder agent profile** describing a mail triage helper.
 ## Open threads
 - Tune the rules for shipping notifications.`,
   },
-]
+];
 
 function initials(name: string) {
   return name
@@ -379,7 +392,7 @@ function initials(name: string) {
     .slice(0, 2)
     .map((part) => part[0])
     .join("")
-    .toUpperCase()
+    .toUpperCase();
 }
 
 // Minimal markdown-like rendering for the notes panel: headings, bullets,
@@ -392,16 +405,16 @@ function renderInline(text: string): ReactNode[] {
       </strong>
     ) : (
       part
-    )
-  )
+    ),
+  );
 }
 
 function Notes({ source }: { source: string }) {
-  const blocks = source.split(/\n{2,}/)
+  const blocks = source.split(/\n{2,}/);
   return (
     <div className="flex flex-col gap-4">
       {blocks.map((block, index) => {
-        const lines = block.split("\n")
+        const lines = block.split("\n");
         if (lines[0].startsWith("## ")) {
           return (
             <div key={index} className="flex flex-col gap-2">
@@ -414,7 +427,7 @@ function Notes({ source }: { source: string }) {
                 </p>
               ) : null}
             </div>
-          )
+          );
         }
         if (lines.every((line) => line.startsWith("- "))) {
           return (
@@ -431,7 +444,7 @@ function Notes({ source }: { source: string }) {
                 </li>
               ))}
             </ul>
-          )
+          );
         }
         return (
           <p
@@ -440,20 +453,20 @@ function Notes({ source }: { source: string }) {
           >
             {renderInline(lines.join(" "))}
           </p>
-        )
+        );
       })}
     </div>
-  )
+  );
 }
 
 function EntryCard({
   entry,
   onOpen,
 }: {
-  entry: Entry
-  onOpen: (entry: Entry) => void
+  entry: Entry;
+  onOpen: (entry: Entry) => void;
 }) {
-  const Icon = categoryIcons[entry.category]
+  const Icon = categoryIcons[entry.category];
   return (
     <button
       type="button"
@@ -487,7 +500,7 @@ function EntryCard({
         </CardContent>
       </Card>
     </button>
-  )
+  );
 }
 
 function DetailView({
@@ -495,15 +508,15 @@ function DetailView({
   onBack,
   onOpen,
 }: {
-  entry: Entry
-  onBack: () => void
-  onOpen: (entry: Entry) => void
+  entry: Entry;
+  onBack: () => void;
+  onOpen: (entry: Entry) => void;
 }) {
-  const Icon = categoryIcons[entry.category]
+  const Icon = categoryIcons[entry.category];
   const related = entries.filter(
     (candidate) =>
-      candidate.category === entry.category && candidate.id !== entry.id
-  )
+      candidate.category === entry.category && candidate.id !== entry.id,
+  );
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -571,8 +584,8 @@ function DetailView({
             Notes
           </CardTitle>
           <CardDescription>
-            Stored as markdown in the real space. Rendered here from
-            placeholder text.
+            Stored as markdown in the real space. Rendered here from placeholder
+            text.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -617,13 +630,13 @@ function DetailView({
         </section>
       ) : null}
     </div>
-  )
+  );
 }
 
 export function App() {
-  const [filter, setFilter] = useState<Filter>("All")
-  const [query, setQuery] = useState("")
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [filter, setFilter] = useState<Filter>("All");
+  const [query, setQuery] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const counts = useMemo(() => {
     const result: Record<Filter, number> = {
@@ -632,33 +645,38 @@ export function App() {
       Groups: 0,
       Following: 0,
       Agents: 0,
-    }
-    for (const entry of entries) result[entry.category] += 1
-    return result
-  }, [])
+    };
+    for (const entry of entries) result[entry.category] += 1;
+    return result;
+  }, []);
 
   const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase()
+    const needle = query.trim().toLowerCase();
     return entries.filter((entry) => {
-      if (filter !== "All" && entry.category !== filter) return false
-      if (!needle) return true
-      const haystack = [entry.name, entry.summary, entry.category, ...entry.tags]
+      if (filter !== "All" && entry.category !== filter) return false;
+      if (!needle) return true;
+      const haystack = [
+        entry.name,
+        entry.summary,
+        entry.category,
+        ...entry.tags,
+      ]
         .join(" ")
-        .toLowerCase()
-      return haystack.includes(needle)
-    })
-  }, [filter, query])
+        .toLowerCase();
+      return haystack.includes(needle);
+    });
+  }, [filter, query]);
 
-  const selected = entries.find((entry) => entry.id === selectedId) ?? null
+  const selected = entries.find((entry) => entry.id === selectedId) ?? null;
 
   function openEntry(entry: Entry) {
-    setSelectedId(entry.id)
-    window.scrollTo({ top: 0 })
+    setSelectedId(entry.id);
+    window.scrollTo({ top: 0 });
   }
 
   function chooseFilter(next: Filter) {
-    setFilter(next)
-    setSelectedId(null)
+    setFilter(next);
+    setSelectedId(null);
   }
 
   return (
@@ -684,7 +702,7 @@ export function App() {
               href="https://yuzu-muse.github.io/"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "h-11 rounded-none px-3"
+                "h-11 rounded-none px-3",
               )}
             >
               Home
@@ -693,7 +711,7 @@ export function App() {
               href="https://github.com/yuzu-muse/memory-demo"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "h-11 rounded-none px-3"
+                "h-11 rounded-none px-3",
               )}
             >
               <GitBranch />
@@ -709,8 +727,8 @@ export function App() {
             Categories
           </p>
           {categories.map((category) => {
-            const Icon = categoryIcons[category]
-            const active = filter === category && !selected
+            const Icon = categoryIcons[category];
+            const active = filter === category && !selected;
             return (
               <button
                 key={category}
@@ -721,7 +739,7 @@ export function App() {
                   "flex min-h-11 items-center gap-3 rounded-none px-3 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   active
                     ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
+                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                 )}
               >
                 <Icon className="size-4" />
@@ -730,12 +748,12 @@ export function App() {
                   {counts[category]}
                 </Badge>
               </button>
-            )
+            );
           })}
           <Separator className="my-4" />
           <p className="px-3 text-xs leading-relaxed text-muted-foreground">
-            Static demo with placeholder data. The real space reads live
-            memory files through a backend.
+            Static demo with placeholder data. The real space reads live memory
+            files through a backend.
           </p>
         </aside>
 
@@ -776,8 +794,8 @@ export function App() {
                   aria-label="Filter by category"
                 >
                   {categories.map((category) => {
-                    const Icon = categoryIcons[category]
-                    const active = filter === category
+                    const Icon = categoryIcons[category];
+                    const active = filter === category;
                     return (
                       <Button
                         key={category}
@@ -793,12 +811,11 @@ export function App() {
                           {counts[category]}
                         </span>
                       </Button>
-                    )
+                    );
                   })}
                 </div>
                 <p className="text-xs text-muted-foreground" role="status">
-                  {visible.length}{" "}
-                  {visible.length === 1 ? "entry" : "entries"}
+                  {visible.length} {visible.length === 1 ? "entry" : "entries"}
                   {filter !== "All" ? ` in ${filter}` : ""}
                   {query.trim() ? ` matching "${query.trim()}"` : ""}
                 </p>
@@ -807,7 +824,11 @@ export function App() {
               {visible.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {visible.map((entry) => (
-                    <EntryCard key={entry.id} entry={entry} onOpen={openEntry} />
+                    <EntryCard
+                      key={entry.id}
+                      entry={entry}
+                      onOpen={openEntry}
+                    />
                   ))}
                 </div>
               ) : (
@@ -818,9 +839,9 @@ export function App() {
                     </EmptyMedia>
                     <EmptyTitle>No entries match</EmptyTitle>
                     <EmptyDescription>
-                      Nothing in {filter === "All" ? "memory" : filter}{" "}
-                      matches "{query.trim()}". Try a shorter search or clear
-                      the filters.
+                      Nothing in {filter === "All" ? "memory" : filter} matches
+                      "{query.trim()}". Try a shorter search or clear the
+                      filters.
                     </EmptyDescription>
                   </EmptyHeader>
                   <EmptyContent>
@@ -829,8 +850,8 @@ export function App() {
                       variant="outline"
                       className="h-11 rounded-none px-4"
                       onClick={() => {
-                        setQuery("")
-                        setFilter("All")
+                        setQuery("");
+                        setFilter("All");
                       }}
                     >
                       Clear search and filters
@@ -858,5 +879,5 @@ export function App() {
         </main>
       </div>
     </div>
-  )
+  );
 }
