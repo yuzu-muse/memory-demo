@@ -522,11 +522,13 @@ function DetailView({
       <div>
         <Button
           variant="ghost"
+          size="icon"
+          aria-label="Back to list"
+          title="Back to list"
           onClick={onBack}
-          className="h-11 rounded-none px-3"
+          className="size-11 shrink-0 rounded-none"
         >
           <ArrowLeft />
-          Back to all entries
         </Button>
       </div>
 
@@ -682,7 +684,7 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b bg-sidebar text-sidebar-foreground">
-        <div className="flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-3">
+        <div className="flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a
             href="https://yuzu-muse.github.io/"
             className="flex min-h-11 items-center gap-3 text-sm font-semibold"
@@ -700,6 +702,7 @@ export function App() {
           <nav className="flex items-center gap-1">
             <a
               href="https://yuzu-muse.github.io/"
+              title="Home"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
                 "h-11 rounded-none px-3",
@@ -709,6 +712,7 @@ export function App() {
             </a>
             <a
               href="https://github.com/yuzu-muse/memory-demo"
+              title="GitHub"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
                 "h-11 rounded-none px-3",
