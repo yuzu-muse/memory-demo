@@ -126,5 +126,12 @@
   }
   html {
     @apply font-mono;
+    /* Sticky header (3.5rem) must not cover focused or anchored content. */
+    scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  }
+  h1,
+  h2,
+  h3 {
+    scroll-margin-top: calc(3.5rem + env(safe-area-inset-top, 0px));
   }
 }

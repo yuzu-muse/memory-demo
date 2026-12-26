@@ -12,6 +12,7 @@ import {
   Tags,
   UserRound,
   UsersRound,
+  X,
   type LucideIcon,
 } from "lucide-react";
 
@@ -483,7 +484,7 @@ function EntryCard({
               </AvatarFallback>
             </Avatar>
             <Badge variant="secondary" className="rounded-none">
-              <Icon />
+              <Icon data-icon="inline-start" aria-hidden />
               {entry.category}
             </Badge>
           </div>
@@ -494,7 +495,7 @@ function EntryCard({
             {entry.summary}
           </CardDescription>
           <span className="mt-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-            <CalendarClock className="size-3.5" />
+            <CalendarClock className="size-3.5" aria-hidden />
             {entry.updated}
           </span>
         </CardContent>
@@ -521,6 +522,7 @@ function DetailView({
     <div className="flex flex-col gap-6">
       <div>
         <Button
+          type="button"
           variant="ghost"
           size="icon"
           aria-label="Back to list"
@@ -528,7 +530,7 @@ function DetailView({
           onClick={onBack}
           className="size-11 shrink-0 rounded-none"
         >
-          <ArrowLeft />
+          <ArrowLeft aria-hidden />
         </Button>
       </div>
 
@@ -546,13 +548,13 @@ function DetailView({
                   {entry.name}
                 </CardTitle>
                 <CardDescription className="flex items-center gap-1.5 text-xs">
-                  <CalendarClock className="size-3.5" />
+                  <CalendarClock className="size-3.5" aria-hidden />
                   {entry.updated}
                 </CardDescription>
               </div>
             </div>
             <Badge variant="secondary" className="rounded-none">
-              <Icon />
+              <Icon data-icon="inline-start" aria-hidden />
               {entry.category}
             </Badge>
           </div>
@@ -560,7 +562,7 @@ function DetailView({
         <CardContent className="flex flex-col gap-5">
           <p className="max-w-3xl text-sm leading-relaxed">{entry.summary}</p>
           <div className="flex flex-wrap items-center gap-2">
-            <Tags className="size-4 text-muted-foreground" />
+            <Tags className="size-4 text-muted-foreground" aria-hidden />
             {entry.tags.map((tag) => (
               <Badge key={tag} variant="outline" className="rounded-none">
                 {tag}
@@ -582,7 +584,10 @@ function DetailView({
       <Card className="rounded-none">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <NotebookText className="size-4 text-muted-foreground" />
+            <NotebookText
+              className="size-4 text-muted-foreground"
+              aria-hidden
+            />
             Notes
           </CardTitle>
           <CardDescription>
@@ -684,10 +689,10 @@ export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b bg-sidebar text-sidebar-foreground">
-        <div className="flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-14 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a
             href="https://yuzu-muse.github.io/"
-            className="flex min-h-11 items-center gap-3 text-sm font-semibold"
+            className="flex min-h-11 min-w-0 items-center gap-3 text-sm font-semibold"
           >
             <img
               src={`${import.meta.env.BASE_URL}avatar.png`}
@@ -695,11 +700,11 @@ export function App() {
               className="size-8 rounded-full object-cover"
             />
             Yuzu
-            <span className="font-normal text-muted-foreground">
+            <span className="hidden truncate font-normal text-muted-foreground sm:inline">
               / Memory demo
             </span>
           </a>
-          <nav className="flex items-center gap-1">
+          <nav className="flex shrink-0 items-center gap-2">
             <a
               href="https://yuzu-muse.github.io/"
               title="Home"
@@ -718,7 +723,7 @@ export function App() {
                 "h-11 rounded-none px-3",
               )}
             >
-              <GitBranch />
+              <GitBranch data-icon="inline-start" aria-hidden />
               GitHub
             </a>
           </nav>
@@ -746,7 +751,7 @@ export function App() {
                     : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                 )}
               >
-                <Icon className="size-4" />
+                <Icon className="size-4" aria-hidden />
                 <span className="flex-1">{category}</span>
                 <Badge variant="secondary" className="rounded-none">
                   {counts[category]}
@@ -783,14 +788,30 @@ export function App() {
 
               <div className="flex flex-col gap-3">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden
+                  />
                   <Input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search by name, summary or tag"
                     aria-label="Search entries"
-                    className="h-11 rounded-none pl-9 text-sm md:text-sm"
+                    className="h-11 rounded-none pr-11 pl-9 text-base md:text-sm"
                   />
+                  {query && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Clear search"
+                      title="Clear search"
+                      onClick={() => setQuery("")}
+                      className="absolute top-1/2 right-1 size-11 shrink-0 -translate-y-1/2 rounded-none"
+                    >
+                      <X aria-hidden />
+                    </Button>
+                  )}
                 </div>
                 <div
                   className="flex flex-wrap gap-2"
@@ -809,7 +830,7 @@ export function App() {
                         aria-pressed={active}
                         className="h-11 rounded-none px-3"
                       >
-                        <Icon />
+                        <Icon data-icon="inline-start" aria-hidden />
                         {category}
                         <span className="text-xs opacity-70">
                           {counts[category]}
@@ -839,7 +860,7 @@ export function App() {
                 <Empty className="rounded-none border">
                   <EmptyHeader>
                     <EmptyMedia variant="icon">
-                      <SearchX />
+                      <SearchX aria-hidden />
                     </EmptyMedia>
                     <EmptyTitle>No entries match</EmptyTitle>
                     <EmptyDescription>
