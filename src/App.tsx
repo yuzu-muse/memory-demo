@@ -700,11 +700,11 @@ export function App() {
               className="size-8 rounded-full object-cover"
             />
             Yuzu
-            <span className="hidden truncate font-normal text-muted-foreground sm:inline">
-              / Memory demo
-            </span>
           </a>
           <nav className="flex shrink-0 items-center gap-2">
+            <span className="hidden truncate text-sm font-normal text-muted-foreground sm:inline">
+              / Memory demo
+            </span>
             <a
               href="https://yuzu-muse.github.io/"
               title="Home"
