@@ -2,7 +2,7 @@
 
 A static demo of a structured memory space: people, groups, followed voices and agents in one searchable interface, with category filters, a card grid and a detail view with markdown-style notes.
 
-Live demo: https://yuzu-muse.github.io/memory-demo/
+Live demo: https://yuzu-muse.github.io/spaces/memory-demo/
 
 Part of the Yuzu showcase: https://yuzu-muse.github.io/
 
@@ -50,7 +50,7 @@ bun run build
 
 ## Deployment
 
-Pushes to `main` deploy to GitHub Pages through the workflow in `.github/workflows/deploy.yml`. The Vite base path is `/memory-demo/`, matching the Pages URL.
+Pushes to `main` run the build workflow in `.github/workflows/build.yml`. Publication is assembled by the `yuzu-muse.github.io` homepage repository, which builds this source and publishes it at https://yuzu-muse.github.io/spaces/memory-demo/. The Vite base path is `/spaces/memory-demo/`, matching that URL.
 
 ## Author
 
