@@ -277,7 +277,7 @@ export const MOCK_ENTRIES: MockEntry[] = [
     slug: "wei-creator",
     name: "Wei Creates",
     summary:
-      "Placeholder followed voice: a fictional creator whose posts Kang Yi reads. Shows the following hue and a creator kind label.",
+      "Placeholder followed voice: a fictional creator in the demo following list. Shows the following hue and a creator kind label.",
     rank: 1,
     updated: "2026-12-24",
     category: null,
@@ -539,7 +539,7 @@ export const MOCK_ENTRIES: MockEntry[] = [
   {
     section: "me",
     slug: "user",
-    name: "Kang Yi",
+    name: "Alex Morgan",
     summary:
       "Demo placeholder for the Me profile page. In the real space this is the long-term memory file; here it is invented text only.",
     rank: null,
@@ -553,7 +553,7 @@ export const MOCK_ENTRIES: MockEntry[] = [
     exists: true,
     avatar: false,
     markdown: [
-      "# Kang Yi (demo profile)",
+      "# Alex Morgan (demo profile)",
       "",
       "This is a **placeholder stand-in** for the Me page, written only so the hero band and detail view have demo content. No real personal facts appear here.",
       "",
@@ -679,9 +679,9 @@ function heroRefOf(section: SectionId, slug: string): HeroRef {
 export const HEROES: Record<"me" | "yuzu", Hero> = {
   me: {
     section: "me",
-    name: "Kang Yi",
+    name: "Alex Morgan",
     identityLine:
-      "Demo placeholder profile for Kang Yi, written only to show the Me hero layout. Nothing here is real personal data.",
+      "Demo placeholder profile for the Me section, written only to show the Me hero layout. Nothing here is real personal data.",
     facts: [
       { label: "Section", value: "Me (demo)" },
       { label: "Mode", value: "Static mock data" },
@@ -690,7 +690,7 @@ export const HEROES: Record<"me" | "yuzu", Hero> = {
     ],
     chips: ["Demo data", "Placeholder profile"],
     relationship: {
-      line: "Demo relationship line: in the real space this strip pairs Kang Yi with Yuzu, derived from the memory files.",
+      line: "Demo relationship line: in the real space this strip pairs the Me profile with Yuzu, derived from the memory files.",
       partnerSection: "yuzu",
       partnerSlug: "identity",
       partnerName: "Yuzu",
@@ -726,10 +726,10 @@ export const HEROES: Record<"me" | "yuzu", Hero> = {
     ],
     chips: ["Demo data", "Static mock"],
     relationship: {
-      line: "Demo relationship line: in the real space this strip pairs Yuzu with Kang Yi, derived from the memory files.",
+      line: "Demo relationship line: in the real space this strip pairs Yuzu with the Me profile, derived from the memory files.",
       partnerSection: "me",
       partnerSlug: "user",
-      partnerName: "Kang Yi",
+      partnerName: "Alex Morgan",
     },
     highlights: [
       {

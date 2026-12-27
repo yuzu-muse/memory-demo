@@ -19,7 +19,7 @@ Two demo-only seams make the copy compile and run on placeholder data:
 - `src/api.ts` implements the same surface the Space App calls (`getIndex`, `search`, `getEntry`, `getHero`, `getAvatar`, `health`) over the fictional fixtures in `src/data/mock.ts`, including Me and Yuzu hero fixtures in the Space `getHero` shape. The Space `api.ts` action client is not copied.
 - Session restore is the localStorage equivalent of the Space server session: key `memory-demo:session:v1`, value `{v:1, savedAt, state:{section, query, sort, catSel, tagSel, open}}`, validated against the mock index on load, expired after 30 days, saved on a 400ms debounce.
 
-Primitive pin fallback: the Space pins `@ui-sdk/react` and `@ui-sdk/core` to `0.1.0-beta.25` through local file tarballs under `~/workspace/space-deps/memory/`, which a GitHub Pages runner cannot read. This demo pins the same versions from the npm registry instead. If the registry copy were unavailable, the fallback is to vendor those two tarballs into the repo and point the dependencies at them; the component code itself needs no changes either way.
+Primitive pin fallback: the Space pins `@ui-sdk/react` and `@ui-sdk/core` to `0.1.0-beta.25` through local file tarballs, which a GitHub Pages runner cannot read. This demo pins the same versions from the npm registry instead. If the registry copy were unavailable, the fallback is to vendor those two tarballs into the repo and point the dependencies at them; the component code itself needs no changes either way.
 
 What works in the demo:
 

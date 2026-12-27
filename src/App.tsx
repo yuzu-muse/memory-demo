@@ -91,7 +91,7 @@ const SECTIONS: {
     id: "following",
     label: "Following",
     icon: Rss,
-    blurb: "Online voices Kang Yi follows, closest first.",
+    blurb: "Online voices followed here, closest first.",
   },
   {
     id: "groups",
@@ -510,7 +510,7 @@ function FilterChip({
 // Special-section treatment for Me and Yuzu: a warm gradient band with a
 // large portrait monogram (no pfp file exists for either doc slug, and no
 // portrait is invented), identity line, live fact tiles from the backend
-// hero endpoint, and a paired Kang Yi <-> Yuzu strip. The landing variant
+// hero endpoint, and a paired Me and Yuzu strip. The landing variant
 // adds document cards and ranked highlights; the detail variant is the
 // band alone above the full markdown.
 function HeroSection({
@@ -535,7 +535,7 @@ function HeroSection({
   });
   const hero: Hero | undefined = heroQuery.data;
   const hue: HueKey = section === "me" ? "me" : "yuzu";
-  const fallbackName = section === "me" ? "Kang Yi" : "Yuzu";
+  const fallbackName = section === "me" ? "Alex Morgan" : "Yuzu";
   const ownSlug = section === "me" ? "user" : "identity";
   const partner = hero?.relationship;
   const partnerHue: HueKey = section === "me" ? "yuzu" : "me";
