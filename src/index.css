@@ -1,54 +1,48 @@
+@layer ui-sdk;
+
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss-safe-area";
 
 @custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --font-heading: var(--font-mono);
-  --font-mono: 'JetBrains Mono Variable', monospace;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: var(--radius);
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
+/* Orientation variants the lyra tabs use (from the preset's shadcn CSS,
+   inlined because that package is not in this space's recorded set). */
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
 }
 
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* shadcn/ui design tokens — neutral base color, default theme.
+   The app ships in the base default DARK theme: the `.dark` values below
+   are the live ones (the root element carries the `dark` class). */
 :root {
+  --radius: 0;
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -62,6 +56,7 @@
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
+  --on-accent: oklch(0.205 0 0);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.004 286.32);
@@ -72,7 +67,6 @@
   --chart-3: oklch(0.442 0.017 285.786);
   --chart-4: oklch(0.37 0.013 285.805);
   --chart-5: oklch(0.274 0.006 286.033);
-  --radius: 0;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
   --sidebar-primary: oklch(0.21 0.006 285.885);
@@ -84,6 +78,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -97,6 +92,7 @@
   --muted: oklch(0.274 0.006 286.033);
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.274 0.006 286.033);
+  --on-accent: oklch(0.985 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
@@ -117,11 +113,143 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+@theme inline {
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-cat-family: var(--cat-family);
+  --color-cat-friends: var(--cat-friends);
+  --color-cat-teachers: var(--cat-teachers);
+  --color-cat-programme: var(--cat-programme);
+  --color-cat-schoolmates: var(--cat-schoolmates);
+  --color-cat-following: var(--cat-following);
+  --color-cat-agents: var(--cat-agents);
+  --color-cat-groups: var(--cat-groups);
+  --color-cat-me: var(--cat-me);
+  --color-cat-yuzu: var(--cat-yuzu);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  --font-heading: var(--font-mono);
+
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+
+  --radius-2xl: 0;
+
+  --radius-3xl: 0;
+
+  --radius-4xl: 0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Aliases for the space shell chrome (SDK styles read --space-*). */
+  :root {
+    --space-surface: var(--card);
+    --space-surface-alt: var(--secondary);
+    --space-muted: var(--muted-foreground);
+    --space-border: var(--border);
+    --space-accent: var(--primary);
+  }
+  html {
+    @apply font-mono;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in {
+    animation: pop-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* Homepage-polish pass (2026-11-09, after ui.shadcn.com): text selection
+   picks up the theme's primary pairing instead of the browser default. */
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Dark only (house style): the shell may not set .dark, so :root carries the
+   dark tokens too. Scrollbar utilities the shadcn goldens expect. */
 :root {
   color-scheme: dark;
   --scrollbar-thumb: oklch(1 0 0 / 0.22);
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
+  --bg: var(--background);
+  --surface: var(--card);
+  --text: var(--foreground);
+  --dim: var(--muted-foreground);
+  --accent: var(--primary);
+  --on-accent: var(--primary-foreground);
 }
 ::-webkit-scrollbar {
   width: 10px;
@@ -144,21 +272,86 @@
   scrollbar-gutter: stable;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-mono;
-    /* Sticky header (3.5rem) must not cover focused or anchored content. */
-    scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
-  }
-  h1,
-  h2,
-  h3 {
-    scroll-margin-top: calc(3.5rem + env(safe-area-inset-top, 0px));
-  }
+:root {
+  color-scheme: dark;
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --on-accent: oklch(0.985 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.552 0.016 285.938);
+  --chart-1: oklch(0.871 0.006 286.286);
+  --chart-2: oklch(0.552 0.016 285.938);
+  --chart-3: oklch(0.442 0.017 285.786);
+  --chart-4: oklch(0.37 0.013 285.805);
+  --chart-5: oklch(0.274 0.006 286.033);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.552 0.016 285.938);
+}
+
+/* Category and kind hues (Memory space). One hue per category, consistent
+   across chips, avatars and card accents; tuned for the dark theme. */
+/* Special-section hero bands (Me / Yuzu). Named tokens only, warm tint
+   blended into the card surface; the existing --cat-me / --cat-yuzu hues
+   carry the difference between the two pages. */
+.hero-band-me {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--cat-me) 22%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      315deg,
+      color-mix(in oklch, var(--cat-yuzu) 18%, transparent),
+      transparent 60%
+    ),
+    var(--card);
+}
+.hero-band-yuzu {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--cat-yuzu) 26%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      315deg,
+      color-mix(in oklch, var(--cat-me) 16%, transparent),
+      transparent 60%
+    ),
+    var(--card);
+}
+
+:root,
+.dark {
+  --cat-family: oklch(0.72 0.15 18);
+  --cat-friends: oklch(0.79 0.13 78);
+  --cat-teachers: oklch(0.72 0.14 292);
+  --cat-programme: oklch(0.74 0.12 197);
+  --cat-schoolmates: oklch(0.75 0.13 152);
+  --cat-following: oklch(0.71 0.14 252);
+  --cat-agents: oklch(0.72 0.16 331);
+  --cat-groups: oklch(0.78 0.14 112);
+  --cat-me: oklch(0.75 0.02 260);
+  --cat-yuzu: oklch(0.74 0.14 48);
 }
